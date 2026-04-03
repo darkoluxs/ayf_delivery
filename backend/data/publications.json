@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1774990656162,
+    "titulo": "FELIZ CUMPLEAÑOS",
+    "categoria": "Otros",
+    "flyer": "1774990656160-WhatsApp Image 2026-03-31 at 17.57.17.jpeg",
+    "activa": true,
+    "createdAt": "2026-03-31T20:57:36.162Z",
+    "updatedAt": "2026-03-31T21:01:00.509Z"
+  },
+  {
+    "id": 1774985908385,
+    "titulo": "Ensaladas de hoy",
+    "categoria": "Ensaladas",
+    "flyer": "1774985908377-Captura de pantalla 2026-03-31 1556271.png",
+    "activa": false,
+    "createdAt": "2026-03-31T19:38:28.386Z",
+    "updatedAt": "2026-03-31T21:00:58.741Z"
+  }
+]

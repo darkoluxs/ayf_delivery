@@ -1,0 +1,45 @@
+// Configuración de Prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// MODELOS
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(CLIENTE)
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  ADMIN
+  CLIENTE
+}
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  precio    Float
+  imagen    String?
+  status    String   @default("draft") // draft, published
+  categoria String?  // hamburguesa, pizza, etc.
+}
+
+model Order {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id])
+  products  Json
+  total     Float
+  status    String   @default("pending")
+  phone     String?
+  createdAt DateTime @default(now())
+}
